@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeartGrid | Premium Tic-Tac-Toe Arena</title>
+  <meta name="description" content="Play Tic-Tac-Toe like never before. Local PvP or Minimax AI challenge with O & Heart symbols in a stunning Pink–Violet gaming experience.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css?v=2.0">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="dark-mode">
+
+  <!-- Ambient Glowing Spheres for Visual Premium Aesthetic -->
+  <div class="glow-sphere sphere-1" aria-hidden="true"></div>
+  <div class="glow-sphere sphere-2" aria-hidden="true"></div>
+
+  <!-- 1. AUTHENTICATION VIEW -->
+  <main id="auth-screen" class="auth-container active" aria-label="Authentication Page">
+    <div id="auth-card" class="auth-card">
+      <div class="auth-form-side">
+        <div class="auth-header">
+          <h1 class="auth-logo"><i class="fa-solid fa-gamepad" style="margin-right: 10px;"></i>HeartGrid</h1>
+          <p class="auth-subtitle">A premium arena of O &amp; Heart</p>
+        </div>
+
+        <!-- Tab Buttons Header -->
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-login" class="auth-tab-btn active" role="tab" aria-selected="true" aria-controls="login-pane">Sign In</button>
+          <button type="button" id="tab-register" class="auth-tab-btn" role="tab" aria-selected="false" aria-controls="register-pane">Register</button>
+        </div>
+
+        <div class="auth-panes">
+          <!-- Login Form Pane -->
+          <section id="login-pane" class="auth-pane-section active" role="tabpanel" aria-labelledby="tab-login">
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label for="login-email" class="form-label">Email or Username</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-envelope input-icon"></i>
+                  <input type="text" id="login-email" class="input-control has-icon" placeholder="Username or email" required autocomplete="username">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="login-password" class="form-label">Password</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="login-password" class="input-control has-icon" placeholder="••••••••" required autocomplete="current-password">
+                  <button type="button" class="pwd-toggle" aria-label="Toggle password visibility">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <div id="login-error" class="error-message" role="alert"></div>
+              </div>
+
+              <!-- Remember me and Forgot Password line (Matching user's screenshot) -->
+              <div class="form-row-utils">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="login-remember">
+                  <span class="checkmark"></span>
+                  Remember me
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="auth-btn">Sign In</button>
+
+              <div class="auth-switch">
+                New Here? <a href="#" id="to-register">Create an Account</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Register Form Pane -->
+          <section id="register-pane" class="auth-pane-section" role="tabpanel" aria-labelledby="tab-register">
+            <form id="register-form" novalidate>
+              <div class="form-group">
+                <label for="reg-name" class="form-label">Full Name</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-user input-icon"></i>
+                  <input type="text" id="reg-name" class="input-control has-icon" placeholder="John Doe" required autocomplete="name">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-email" class="form-label">Email or Username</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-envelope input-icon"></i>
+                  <input type="text" id="reg-email" class="input-control has-icon" placeholder="username or email" required autocomplete="email">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-password" class="form-label">Password</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="reg-password" class="input-control has-icon" placeholder="at least 6 characters" required autocomplete="new-password">
+                  <button type="button" class="pwd-toggle" aria-label="Toggle password visibility">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-shield-halved input-icon"></i>
+                  <input type="password" id="reg-confirm-password" class="input-control has-icon" placeholder="••••••••" required autocomplete="new-password">
+                  <button type="button" class="pwd-toggle" aria-label="Toggle password visibility">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <div id="reg-error" class="error-message" role="alert"></div>
+                <div id="reg-success" class="success-message" role="alert"></div>
+              </div>
+
+              <button type="submit" class="auth-btn">Create Account</button>
+
+              <div class="auth-switch">
+                Already have an account? <a href="#" id="to-login">Sign In</a>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2. GAME DASHBOARD VIEW (APP SHELL) -->
+  <div id="app-screen" class="app-container" aria-label="Game Dashboard">
+    
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="brand">
+        <i class="fa-solid fa-gamepad brand-icon"></i>
+        <span class="brand-name">HeartGrid</span>
+      </div>
+
+      <ul class="menu">
+        <li class="menu-item">
+          <a href="#" class="menu-link active" data-view="dashboard" aria-label="Home PvP Dashboard">
+            <i class="fa-solid fa-house"></i>
+            <span>PvP Arena</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-view="ai-challenge" aria-label="AI Challenge Board">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Challenge</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-view="history" aria-label="Match History Log">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Game History</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-view="settings" aria-label="Preferences and Account Settings">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" id="theme-toggle-link" class="menu-link" aria-label="Switch UI Color Theme">
+            <i class="fa-solid fa-moon"></i>
+            <span>Dark Mode</span>
+          </a>
+        </li>
+        <li class="menu-item" style="margin-top: 20px;">
+          <a href="#" id="logout-btn" class="menu-link" aria-label="Sign Out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- User Info Footer -->
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-user-avatar">U</div>
+        <div class="user-info">
+          <span class="user-name-display user-name">Guest User</span>
+          <span class="user-status"><i class="fa-solid fa-circle" style="color: #10b981; font-size: 0.5rem; margin-right: 4px; vertical-align: middle;"></i>Online</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Sticky Top Header -->
+      <header class="main-header">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="header-title">Tic-Tac-Toe Arena</div>
+        <div style="font-size: 0.9rem; font-weight: 500; opacity: 0.8;" class="user-name-display">Guest User</div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="views-container">
+        
+        <!-- A. PVP ARENA VIEW -->
+        <section id="dashboard-view" class="view-section active" aria-labelledby="pvp-title">
+          <h2 id="pvp-title" class="visually-hidden" style="display:none;">PvP Arena</h2>
+          <div class="game-view-wrapper">
+            <!-- Current Status -->
+            <div id="pvp-status-text" class="game-status-banner" aria-live="polite">
+              Player Turn
+            </div>
+            
+            <!-- Game Board -->
+            <div id="pvp-board" class="board-container" aria-label="Tic Tac Toe Grid">
+              <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Controls -->
+            <div class="game-controls">
+              <button id="restart-game-btn" class="btn-secondary" aria-label="Reset board state">
+                <i class="fa-solid fa-rotate-right"></i> Restart Game
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. AI CHALLENGE VIEW -->
+        <section id="ai-challenge-view" class="view-section" aria-labelledby="ai-title">
+          <h2 id="ai-title" class="visually-hidden" style="display:none;">AI Challenge Options</h2>
+          
+          <!-- i. Setup Screen -->
+          <div id="ai-setup-container" class="ai-setup-section active">
+            <div class="ai-card">
+              <h3 class="ai-setup-title">Setup AI Match</h3>
+              
+              <div class="form-group">
+                <label class="form-label" style="text-align: center; display: block;">Choose Your Symbol</label>
+                <div class="symbol-selector">
+                  <!-- value="X" kept so game logic treats this as Player 1 (renders as O circle) -->
+                  <label class="symbol-option" for="choice-x">
+                    <input type="radio" id="choice-x" name="ai-symbol-choice" value="X" checked>
+                    <div class="symbol-option-card x">
+                      <div class="symbol-preview">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                          <circle cx="12" cy="12" r="7.5"/>
+                        </svg>
+                      </div>
+                      <span class="symbol-option-label">Circle (O)</span>
+                    </div>
+                  </label>
+
+                  <!-- value="O" kept so game logic treats this as Player 2 (renders as Heart) -->
+                  <label class="symbol-option" for="choice-circle">
+                    <input type="radio" id="choice-circle" name="ai-symbol-choice" value="O">
+                    <div class="symbol-option-card circle">
+                      <div class="symbol-preview">
+                        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                      </div>
+                      <span class="symbol-option-label">Heart (&#9829;)</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 30px;">
+                <label for="ai-difficulty-select" class="form-label">Select Difficulty</label>
+                <select id="ai-difficulty-select" class="input-control" style="cursor: pointer;">
+                  <option value="easy">Easy (Random moves)</option>
+                  <option value="medium">Medium (Blocks & Wins)</option>
+                  <option value="expert" selected>Expert (Minimax algorithm)</option>
+                </select>
+              </div>
+
+              <button id="start-ai-btn" class="btn-primary">Challenge AI</button>
+            </div>
+          </div>
+
+          <!-- ii. Board Screen -->
+          <div id="ai-game-container" class="ai-game-section">
+            <div class="game-view-wrapper">
+              <div id="ai-status-text" class="game-status-banner" aria-live="polite">
+                AI Turn
+              </div>
+              
+              <div id="ai-board" class="board-container" aria-label="Tic Tac Toe Grid AI">
+                <!-- Dynamically populated via JS -->
+              </div>
+
+              <div class="game-controls">
+                <button id="ai-back-btn" class="btn-secondary" onclick="window.GameApp.UI.switchView('ai-challenge')" aria-label="Back to setup">
+                  <i class="fa-solid fa-arrow-left"></i> Match Options
+                </button>
+                <button id="ai-restart-btn" class="btn-secondary" onclick="window.GameApp.UI.startNewGame('ai', window.GameApp.state.playerSymbol)" aria-label="Restart AI game">
+                  <i class="fa-solid fa-rotate-right"></i> Restart Match
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. GAME HISTORY VIEW -->
+        <section id="history-view" class="view-section" aria-labelledby="history-title">
+          <div class="history-wrapper">
+            <h3 id="history-title" style="font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; text-align: center;">Match Performance History</h3>
+            
+            <!-- Statistics Overview -->
+            <div id="history-stats" class="history-stats-grid">
+              <!-- Loaded dynamically via JS -->
+            </div>
+
+            <!-- History List Table -->
+            <div class="table-responsive">
+              <table class="history-table" aria-label="User Match Records">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Opponent</th>
+                    <th>Your Marker</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- Generated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- No History Message fallback -->
+            <div id="no-history-msg" class="no-data-message" style="display: none;">
+              No match data available yet. Play a game to record details!
+            </div>
+          </div>
+        </section>
+
+        <!-- D. SETTINGS VIEW -->
+        <section id="settings-view" class="view-section" aria-labelledby="settings-title">
+          <div class="settings-wrapper">
+            <h3 id="settings-title" style="font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; text-align: center;">Preferences & Settings</h3>
+            
+            <div class="settings-card">
+              <div class="settings-row">
+                <div class="settings-info">
+                  <div class="settings-title">Logged In As</div>
+                  <div id="settings-user-name" class="settings-desc" style="font-weight: 600;">Username</div>
+                  <div id="settings-user-email" class="settings-desc">User email info</div>
+                </div>
+                <div>
+                  <span class="outcome-badge outcome-win">Active Session</span>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <div class="settings-title">Default AI Difficulty</div>
+                  <div class="settings-desc">Modify the default computing state.</div>
+                </div>
+                <div>
+                  <select id="settings-difficulty-pref" class="settings-select" onchange="window.GameApp.state.settings.difficulty = this.value">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="expert" selected>Expert</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <div class="settings-title">Clear Dashboard Data</div>
+                  <div class="settings-desc">Erase all match performance history.</div>
+                </div>
+                <div>
+                  <button id="clear-history-btn" class="btn-danger">Clear History</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 3. DYNAMIC RESULT POPUP MODAL -->
+  <div id="result-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card">
+      <div id="result-animation" class="result-emoji-wrapper">
+        <!-- Bounce animation emoji -->
+      </div>
+      <h3 id="result-title" class="modal-title">Match Ended</h3>
+      <p id="result-sub" class="modal-sub">Result status message</p>
+      
+      <div class="modal-actions">
+        <button id="modal-play-again" class="btn-primary" aria-label="Rematch same mode">Play Again</button>
+        <button id="modal-dashboard" class="btn-secondary" aria-label="Close modal and back to main view">Back to Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Modules -->
+  <script src="js/config.js?v=2.0"></script>
+  <script src="js/auth.js?v=2.0"></script>
+  <script src="js/game.js?v=2.0"></script>
+  <script src="js/ai.js?v=2.0"></script>
+  <script src="js/history.js?v=2.0"></script>
+  <script src="js/theme.js?v=2.0"></script>
+  <script src="js/ui.js?v=2.0"></script>
+  <script src="js/app.js?v=2.0"></script>
+
+</body>
+</html>
